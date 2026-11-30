@@ -21,7 +21,7 @@ jobs:
           git clone --depth 1 https://github.com/arminbiere/${{ inputs.solver }}.git solver
           (cd solver && ./configure && make -j2)
           git clone --depth 1 https://github.com/marijnheule/drat-trim.git
-          (cd drat-trim && make)
+          (cd drat-trim && gcc drat-trim.c -std=gnu99 -O2 -o drat-trim)   # -std=c99 hides getc_unlocked on newer gcc
       - name: Solve
         run: |
           set +e
