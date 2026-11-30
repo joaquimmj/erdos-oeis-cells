@@ -27,18 +27,19 @@ jobs:
           set +e
           C=""; [ "${{ inputs.contain_n }}" = yes ] && C="--contain-n"
           if [ "${{ inputs.problem }}" = 301 ]; then
-            timeout 19000 python3 src/cegar.py ${{ inputs.n }} ${{ inputs.v }} --solver solver/build/${{ inputs.solver }} $C | tee loop.log
+            timeout 10800 python3 src/cegar.py ${{ inputs.n }} ${{ inputs.v }} --solver solver/build/${{ inputs.solver }} $C | tee loop.log
             cp cegar_final.cnf inst.cnf
           else
             python3 src/gen_cnf.py ${{ inputs.problem }} ${{ inputs.n }} ${{ inputs.v }} $C > inst.cnf
           fi
-          timeout 19000 solver/build/${{ inputs.solver }} inst.cnf proof.drat > solver.log
+          X=""; [ "${{ inputs.solver }}" = cadical ] && X="--modelalllits=true"   # cadical omits don't-care vars otherwise
+          timeout 10800 solver/build/${{ inputs.solver }} $X inst.cnf proof.drat > solver.log
           grep '^s ' solver.log || echo "NO VERDICT" | tee -a solver.log
       - name: Check
         run: |
           set +e
           if grep -q '^s UNSATISFIABLE' solver.log; then
-            timeout 1500 drat-trim/drat-trim inst.cnf proof.drat -t 1490 | tail -3 | tee drat.log
+            timeout 9000 drat-trim/drat-trim inst.cnf proof.drat -t 9000 | tr -d '\r' | tail -3 | tee drat.log
             sha256sum inst.cnf proof.drat > sha256.txt
           fi
           if grep -q '^s SATISFIABLE' solver.log; then
