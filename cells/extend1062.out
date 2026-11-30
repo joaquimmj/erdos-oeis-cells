@@ -48,3 +48,4 @@ a(115) = 78  1s  SAT   1062 n=115 v=78 solve=1s [problem 1062 n=115 |S|=78: O
 a(116) = 79  1s  SAT   1062 n=116 v=79 solve=1s [problem 1062 n=116 |S|=79: O
 a(121) = 82  1s  SAT   1062 n=121 v=82 solve=1s [problem 1062 n=121 |S|=82: O
 a(122) = 83  1s  SAT   1062 n=122 v=83 solve=1s [problem 1062 n=122 |S|=83: O
+STOP at n=123 (no verdict within 1 h or check failed): 
