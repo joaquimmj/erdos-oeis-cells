@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-# usage (from the repo root): python3 src/witness327.py n target
+# usage (from the repo root): python3 src/witness327.py n target [prev_witness]
+# With prev_witness (an optimal set for n-1), the other components are taken from it: its restriction to each
+# component of G_{n-1} is a maximum independent set there (else the optimal set could be enlarged).
 # Witness search for #327 at n with target a(n-1)+1 (or a(n) itself with --exact): exact reductions
 # (pendant/isolated -> take; N[u] ⊆ N[v] -> drop v) on the component of n, then SAT on the kernel.
 # The final set is re-checked by verify.check_327, so the reductions need no trust.
@@ -12,9 +14,13 @@ n, target = int(sys.argv[1]), int(sys.argv[2])
 comps, adj0 = components(n)
 C = next(c for c in comps if n in c)
 W = []
-for c in comps:
-    if c is not C:
-        W += c if len(c) == 1 else mis(c, adj0, SOL)
+if len(sys.argv) > 3:
+    inC = set(C)
+    W = [x for x in map(int, open(sys.argv[3]).read().split()) if x not in inC]
+else:
+    for c in comps:
+        if c is not C:
+            W += c if len(c) == 1 else mis(c, adj0, SOL)
 adj = {x: set(adj0[x]) for x in C}
 taken = []
 def remove(x):
@@ -34,9 +40,10 @@ while changed:
 K = sorted(adj)
 k = target - len(W) - len(taken)
 print(f"n={n}: others {len(W)}, |C|={len(C)}, taken {len(taken)}, kernel {len(K)}, need IS >= {k} in kernel", flush=True)
-t = time.time(); S = solve(K, adj, k, SOL)
-print(f"  {'SAT' if S else 'UNSAT'} in {time.time()-t:.0f}s", flush=True)
-if S:
+t = time.time()
+S = [] if k <= 0 else None if k > len(K) else solve(K, adj, k, SOL)   # the counter needs 0 < k <= |K|
+print(f"  {'SAT' if S is not None else 'UNSAT'} in {time.time()-t:.0f}s", flush=True)
+if S is not None:
     F = sorted(W + taken + S)
     assert len(F) >= target and check_327(set(F), n) is None
     open(f'witnesses/327-n{n}.txt', 'w').write(' '.join(map(str, F)) + '\n')

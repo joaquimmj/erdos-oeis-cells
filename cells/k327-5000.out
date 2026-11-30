@@ -1,1 +1,3 @@
 n=5000: others 2693, |C|=1785, taken 351, kernel 1093, need IS >= 484 in kernel
+  SAT in 120s
+  witness of size 3528 -> witnesses/327-n5000.txt
