@@ -1,0 +1,16 @@
+a(5001) = 3529  free (n in no pair)  0s
+a(5002) = 3530  witness of size a(n-1)+1  165s
+a(5003) = 3531  free (n in no pair)  0s
+a(5004) = 3532  witness of size a(n-1)+1  1s
+a(5005) = 3533  witness of size a(n-1)+1  392s
+a(5006) = 3534  free (n in no pair)  0s
+a(5007) = 3535  free (n in no pair)  0s
+a(5008) = 3536  free (n in no pair)  1s
+a(5009) = 3537  free (n in no pair)  1s
+a(5010) = 3538  witness of size a(n-1)+1  1s
+a(5011) = 3539  free (n in no pair)  0s
+a(5012) = 3539  MIS(C-n) = 1 (witness in log), IS >= 2 in C refuted, |C| = 2  0s
+a(5013) = 3540  free (n in no pair)  1s
+a(5014) = 3541  free (n in no pair)  0s
+a(5015) = 3542  witness of size a(n-1)+1  394s
+STOP at n=5016: no witness of size 3543 found in 20 min; component of n has 1789 vertices (too large for a DRAT refutation)
