@@ -1,0 +1,11 @@
+ls
+*.cnf
+*.drat
+__pycache__/
+cegar_*
+witness_301_*
+# third-party snapshots: local reference only, several have no licence
+prior_work/
+# per-cell working dirs (CNF, gzipped DRAT): large, reproducible from src/; sha256 in results/
+cells/*/
+calib/*/

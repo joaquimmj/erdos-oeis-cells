@@ -1,0 +1,61 @@
+name: cell
+# Decide one OEIS cell: is there a valid set of size v in {1..n}? Manual trigger.
+# problem: 1062 | 327 | 302 | 773 | 301 (301 uses the lazy loop src/cegar.py)
+on:
+  workflow_dispatch:
+    inputs:
+      problem: {description: "1062, 327, 302, 773 or 301", default: "1062"}
+      n:       {description: "n", default: "69"}
+      v:       {description: "target size, normally a(n-1)+1", default: "47"}
+      contain_n: {description: "force n in S (sound iff v = a(n-1)+1)", default: "yes"}
+      solver:  {description: "cadical or kissat", default: "cadical"}
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build solver and drat-trim
+        run: |
+          git clone --depth 1 https://github.com/arminbiere/${{ inputs.solver }}.git solver
+          (cd solver && ./configure && make -j2)
+          git clone --depth 1 https://github.com/marijnheule/drat-trim.git
+          (cd drat-trim && make)
+      - name: Solve
+        run: |
+          set +e
+          C=""; [ "${{ inputs.contain_n }}" = yes ] && C="--contain-n"
+          if [ "${{ inputs.problem }}" = 301 ]; then
+            timeout 19000 python3 src/cegar.py ${{ inputs.n }} ${{ inputs.v }} --solver solver/build/${{ inputs.solver }} $C | tee loop.log
+            cp cegar_final.cnf inst.cnf
+          else
+            python3 src/gen_cnf.py ${{ inputs.problem }} ${{ inputs.n }} ${{ inputs.v }} $C > inst.cnf
+          fi
+          timeout 19000 solver/build/${{ inputs.solver }} inst.cnf proof.drat > solver.log
+          grep '^s ' solver.log || echo "NO VERDICT" | tee -a solver.log
+      - name: Check
+        run: |
+          set +e
+          if grep -q '^s UNSATISFIABLE' solver.log; then
+            timeout 1500 drat-trim/drat-trim inst.cnf proof.drat -t 1490 | tail -3 | tee drat.log
+            sha256sum inst.cnf proof.drat > sha256.txt
+          fi
+          if grep -q '^s SATISFIABLE' solver.log; then
+            grep '^v ' solver.log | tr ' ' '\n' | grep -E '^[0-9]+$' | awk -v n=${{ inputs.n }} '$1>0 && $1<=n' > witness.txt
+            python3 src/verify.py ${{ inputs.problem }} ${{ inputs.n }} witness.txt | tee verify.log
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cell-${{ inputs.problem }}-n${{ inputs.n }}-v${{ inputs.v }}
+          path: |
+            solver.log
+            drat.log
+            sha256.txt
+            witness.txt
+            verify.log
+            loop.log
+            cegar_supports.txt
+            inst.cnf
+          if-no-files-found: ignore

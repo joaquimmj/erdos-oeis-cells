@@ -1,0 +1,4 @@
+n=41 v=31 -> a(41)=31 expected 31 MATCH SAT: valid set of size 31: [1, 2, 3, 4, 5, 7, 9, 13, 16, 17, [problem 301 n=41 |S|=31: OK] 1s
+n=44 v=34 -> a(44)=34 expected 34 MATCH SAT: valid set of size 34: [1, 2, 4, 7, 8, 9, 11, 13, 15, 16 [problem 301 n=44 |S|=34: OK] 3s
+n=47 v=36 -> a(47)=36 expected 36 MATCH SAT: valid set of size 36: [1, 2, 4, 7, 8, 9, 11, 13, 15, 16 [problem 301 n=47 |S|=36: OK] 6s
+n=50 v=38 -> a(50)=38 expected 38 MATCH SAT: valid set of size 38: [1, 2, 4, 7, 8, 9, 11, 13, 15, 17 [problem 301 n=50 |S|=38: OK] 13s

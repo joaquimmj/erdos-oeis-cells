@@ -1,0 +1,1 @@
+n=40 v=31 -> a(40)=30 expected 30 MATCH UNSAT after 25 iterations, 84 supports. Re-run cegar_final.c [s VERIFIED] 575s
