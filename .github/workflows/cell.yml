@@ -40,7 +40,7 @@ jobs:
           set +e
           if grep -q '^s UNSATISFIABLE' solver.log; then
             timeout 9000 drat-trim/drat-trim inst.cnf proof.drat -t 9000 | tr -d '\r' | tail -3 | tee drat.log
-            sha256sum inst.cnf proof.drat > sha256.txt
+            sha256sum inst.cnf proof.drat | tee sha256.txt
           fi
           if grep -q '^s SATISFIABLE' solver.log; then
             grep '^v ' solver.log | tr ' ' '\n' | grep -E '^[0-9]+$' | awk -v n=${{ inputs.n }} '$1>0 && $1<=n' > witness.txt
