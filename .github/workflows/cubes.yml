@@ -1,0 +1,36 @@
+name: cubes
+# One hard cell split into 2^k cubes (src/cubes.py), spread over `shards` jobs; each job runs its cubes 4 at a time
+# with CaDiCaL + drat-trim and prints one CUBE line per cube (src/cube_job.sh). Manual trigger.
+on:
+  workflow_dispatch:
+    inputs:
+      problem: {description: "problem", default: "1062"}
+      n:       {description: "n", default: "129"}
+      v:       {description: "target size, a(n-1)+1", default: "87"}
+      xs:      {description: "split variables (comma-separated numbers)", default: "36,37,38,39,40,41,42,43"}
+      shard_size: {description: "cubes per job", default: "16"}
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build CaDiCaL and drat-trim
+        run: |
+          git clone --depth 1 https://github.com/arminbiere/cadical.git solver
+          (cd solver && ./configure && make -j4)
+          git clone --depth 1 https://github.com/marijnheule/drat-trim.git
+          (cd drat-trim && gcc drat-trim.c -std=gnu99 -O2 -o drat-trim)
+      - name: Cubes
+        run: |
+          k=$(echo "${{ inputs.xs }}" | tr ',' '\n' | wc -l); total=$((1 << k)); s=${{ inputs.shard_size }}
+          lo=$(( ${{ matrix.shard }} * s )); hi=$(( lo + s - 1 )); [ $hi -ge $total ] && hi=$((total - 1))
+          [ $lo -lt $total ] || exit 0
+          export SOLVER=solver/build/cadical DRAT=drat-trim/drat-trim OUT=work
+          seq $lo $hi | xargs -P 4 -I{} timeout 20000 src/cube_job.sh ${{ inputs.problem }} ${{ inputs.n }} ${{ inputs.v }} \
+            ${{ inputs.xs }} {} --contain-n | tee cubes.log
