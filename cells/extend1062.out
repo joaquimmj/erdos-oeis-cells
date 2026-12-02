@@ -56,3 +56,4 @@ a(137) = 93  1s  SAT   1062 n=137 v=93 solve=1s [problem 1062 n=137 |S|=93: O
 STOP at n=138 (no verdict within 1 h or check failed): 
 a(139) = 94  0s  SAT   1062 n=139 v=94 solve=0s [problem 1062 n=139 |S|=94: O
 a(140) = 95  1s  SAT   1062 n=140 v=95 solve=1s [problem 1062 n=140 |S|=95: O
+STOP at n=141 (no verdict within 1 h or check failed): 
