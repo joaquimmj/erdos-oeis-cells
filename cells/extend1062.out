@@ -53,3 +53,4 @@ a(134) = 90  0s  SAT   1062 n=134 v=90 solve=0s [problem 1062 n=134 |S|=90: O
 a(135) = 91  0s  SAT   1062 n=135 v=91 solve=0s [problem 1062 n=135 |S|=91: O
 a(136) = 92  0s  SAT   1062 n=136 v=92 solve=0s [problem 1062 n=136 |S|=92: O
 a(137) = 93  1s  SAT   1062 n=137 v=93 solve=1s [problem 1062 n=137 |S|=93: O
+STOP at n=138 (no verdict within 1 h or check failed): 
