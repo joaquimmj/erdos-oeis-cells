@@ -60,3 +60,5 @@ STOP at n=141 (no verdict within 1 h or check failed):
 a(142) = 96  1s  SAT   1062 n=142 v=96 solve=1s [problem 1062 n=142 |S|=96: O
 a(143) = 97  2s  SAT   1062 n=143 v=97 solve=2s [problem 1062 n=143 |S|=97: O
 STOP at n=144 (no verdict within 1 h or check failed): 
+a(145) = 98  0s  SAT   1062 n=145 v=98 solve=0s [problem 1062 n=145 |S|=98: O
+a(146) = 99  1s  SAT   1062 n=146 v=99 solve=0s [problem 1062 n=146 |S|=99: O
