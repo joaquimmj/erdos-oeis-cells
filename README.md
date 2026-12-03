@@ -7,11 +7,12 @@ term comes with a witness and a checked DRAT proof, or a short proof that it is 
 |---|---|---|---|
 | #1062 | A038372 | a(2001) | a(45..68) by MaliciousMusic; a(69..2000) certified here |
 | #301 | A390394 | a(75) | a(73) = 54, a(74) = 55 now in OEIS (p-adic argument, D. Orakwue, approved 2026-11-28): work stopped here |
-| #327 | A384927 | a(5016) ∈ {3542, 3543} | a(5001..5015) certified here (witnesses + one DRAT); a(5016) needs an UNSAT on a 1,789-vertex component |
+| #327 | A384927 | a(5016) ∈ {3542, 3543} | a(5001..5015) certified here (witnesses + one DRAT); a(5016) = 3542 found by branch-and-reduce, fully machine-checked certificate in progress |
 | #773 | A390813 | a(77) ∈ {35, 36} | a(69..76) by Eldergenix |
 | #864 | A389182 | a(154) ∈ {20, 21} | through 153 by pw |
 | #1016 | A105206 | m(187) ∈ {195, 196} | ≤ 186 by the frontier atlas |
 
+Write-up (methods, results, the class-partition bound): [paper/paper.md](paper/paper.md).
 Full frontier, sources and competition: PRIOR_ART.md. Snapshots of others' work: `prior_work/` (gitignored).
 
 ## Use
