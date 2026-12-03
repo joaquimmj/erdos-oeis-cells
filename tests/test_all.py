@@ -88,6 +88,16 @@ def t_free_terms():
     assert in_support("301", 73) is False
     print("[ok] free-term rule matches OEIS everywhere it applies; 5001 free for #327, 73 free for #301, 5002 not free")
 
+def t_gen_tot():
+    # gen_tot.py differs from gen_cnf.py only in the encoding of |S| >= v: identical fork clauses
+    import gen_tot
+    for n in (30, 99, 147):
+        fork = lambda cl: {tuple(c) for c in cl if len(c) == 3 and all(-n <= l < 0 for l in c)}
+        a, _ = build("1062", n, 2 * n // 3)
+        b, _ = gen_tot.build(n, 2 * n // 3)
+        assert fork(a) == fork(b) and len(fork(a)) == len(SUPPORTS["1062"](n)), n
+    print("[ok] 1062: gen_tot.py has exactly the fork clauses of gen_cnf.py (n = 30, 99, 147)")
+
 if __name__ == "__main__":
-    t_definitions(); t_supports_vs_checker(); t_prior_witnesses(); t_free_terms()
+    t_definitions(); t_supports_vs_checker(); t_prior_witnesses(); t_free_terms(); t_gen_tot()
     print("ALL TESTS PASSED")
