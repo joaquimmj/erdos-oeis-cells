@@ -5,7 +5,7 @@ term comes with a witness and a checked DRAT proof, or a short proof that it is 
 
 | Erdős | OEIS | next open cell | notes |
 |---|---|---|---|
-| #1062 | A038372 | a(2255) | a(45..68) by MaliciousMusic; a(69..2254) certified here |
+| #1062 | A038372 | a(2256) | a(45..68) by MaliciousMusic; a(69..2255) certified here |
 | #301 | A390394 | a(75) | a(73) = 54, a(74) = 55 now in OEIS (p-adic argument, D. Orakwue, approved 2026-11-28): work stopped here |
 | #327 | A384927 | a(5061) | a(5001..5060) certified here (witnesses + DRAT; large component via clique-partition totalizer) |
 | #773 | A390813 | a(77) ∈ {35, 36} | a(69..76) by Eldergenix |
