@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""All checks that need no SAT solver. Run: python3 tests/test_all.py  (about 2-4 minutes)."""
+"""All checks. Only t_cover327 needs a SAT solver (CaDiCaL at ../tools/cadical/build/cadical, or $SOLVER; skipped if
+absent). Run: python3 tests/test_all.py  (about 2-4 minutes)."""
 import glob, json, os, random, sys
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, os.path.join(ROOT, "src"))
@@ -98,6 +99,54 @@ def t_gen_tot():
         assert fork(a) == fork(b) and len(fork(a)) == len(SUPPORTS["1062"](n)), n
     print("[ok] 1062: gen_tot.py has exactly the fork clauses of gen_cnf.py (n = 30, 99, 147)")
 
+def mis_bf(adj):
+    """exact MIS size by branching (degree <= 1 vertices are taken)."""
+    if not adj:
+        return 0
+    v = min(adj, key=lambda x: len(adj[x]))
+    def drop(rm):
+        return {x: a - rm for x, a in adj.items() if x not in rm}
+    if len(adj[v]) <= 1:
+        return 1 + mis_bf(drop(adj[v] | {v}))
+    u = max(adj, key=lambda x: len(adj[x]))
+    return max(mis_bf(drop({u})), 1 + mis_bf(drop(adj[u] | {u})))
+
+def t_cover327():
+    # cover327: clique-partition totalizer CNF is SAT at k = MIS and UNSAT at MIS + 1 on every component of G_300,
+    # and the reduction of extend327.py (a(n) = a(n-1)+1 iff MIS(C - N[n]) >= MIS(C - n)) matches the b-file
+    import subprocess
+    from comp327 import components
+    from cover327 import build
+    a = {int(l.split()[0]): int(l.split()[1]) for l in open(os.path.join(ROOT, "data/oeis/b384927.txt"))
+         if l.strip() and not l.startswith("#")}
+    comps, adj0 = components(300)
+    sub = lambda S: {x: adj0[x] & S for x in S}
+    sizes = [mis_bf(sub(set(c))) for c in comps]
+    assert sum(sizes) == a[300]
+    for n in range(2, 301):
+        C = next(c for c in components(n)[0] if n in c)
+        R, Cn = set(C) - adj0[n] - {n}, set(C) - {n}
+        assert (mis_bf(sub(R)) >= mis_bf(sub(Cn))) == (a[n] == a[n - 1] + 1), n
+    sol = os.environ.get("SOLVER", os.path.join(ROOT, "../tools/cadical/build/cadical"))
+    if not os.path.exists(sol):
+        print("[skip] cover327 SAT/UNSAT check: no CaDiCaL"); return
+    for c, m in zip(comps, sizes):
+        if len(c) < 2:
+            continue
+        g = sub(set(c))
+        for k in (m, m + 1):
+            cl, nv, V, _ = build(g, k)
+            r = subprocess.run([sol, "-q", "--modelalllits=true"], capture_output=True, text=True,
+                               input=f"p cnf {nv} {len(cl)}\n" + "".join(" ".join(map(str, x)) + " 0\n" for x in cl))
+            if k == m + 1:
+                assert "s UNSATISFIABLE" in r.stdout, (len(c), k)
+                continue
+            pos = {int(t) for l in r.stdout.splitlines() if l.startswith("v ") for t in l.split()[1:] if int(t) > 0}
+            S = {x for i, x in enumerate(V) if i + 1 in pos}
+            assert "s SATISFIABLE" in r.stdout and len(S) >= k and all(not (g[x] & S) for x in S), (len(c), k)
+    print(f"[ok] 327: cover327 CNF SAT at MIS, UNSAT at MIS+1 on the {sum(len(c) > 1 for c in comps)} components of "
+          f"G_300 (largest {max(map(len, comps))}); C - N[n] reduction matches a(2..300)")
+
 if __name__ == "__main__":
-    t_definitions(); t_supports_vs_checker(); t_prior_witnesses(); t_free_terms(); t_gen_tot()
+    t_definitions(); t_supports_vs_checker(); t_prior_witnesses(); t_free_terms(); t_gen_tot(); t_cover327()
     print("ALL TESTS PASSED")

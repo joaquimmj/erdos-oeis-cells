@@ -16,7 +16,9 @@ encoding whose totalizer tree follows the partition of $\{1,\dots,n\}$ into clas
 step that needed about 100 CPU-hours of cube-and-conquer (at $n=141$) is refuted in under a second. We also observe
 that a simple class-partition upper bound $U(n)$ is *exact* for every $n \le 2000$. If this held for all $n$, it would
 give the constant $\lim a(n)/n$ as an explicit series. For Erdős problem #327 (OEIS A384927) we extend the b-file from
-$n = 5000$ to $n = 5015$.
+$n = 5000$ to $n = 5060$. The steps inside the giant component of the graph (about 1,800 vertices), where plain SAT
+encodings did not finish, are refuted in minutes by the same idea: a totalizer over a partition of the vertices into
+cliques taken from a minimum clique cover.
 
 ## 1. The problems
 
@@ -116,21 +118,45 @@ it, is work in progress.
 
 ## 6. Results for A384927 (#327)
 
-Two numbers $x < y$ are adjacent when $(x+y) \mid xy$, and $a(n)$ is the maximum independent set of this graph on
-$\{1,\dots,n\}$. Going from $n-1$ to $n$ only changes the connected component of $n$. Starting from $a(5000) = 3528$
-(Kesarwani's b-file):
+Two numbers $x < y$ are adjacent when $(x+y) \mid xy$, and $a(n)$ is the maximum independent set (MIS) of this
+graph $G_n$ on $\{1,\dots,n\}$. Going from $n-1$ to $n$ only changes the connected component $C$ of $n$, so
+$$a(n) - a(n-1) = \mathrm{MIS}(C) - \mathrm{MIS}(C - n),$$
+and $\mathrm{MIS}(C-n) = m$ is the size of the optimal set for $n-1$ restricted to $C$. Starting from
+$a(5000) = 3528$ (Kesarwani's b-file), each step is one of:
 
-- 5001, 5003, 5006, 5007, 5008, 5009, 5011, 5013, 5014 lie in no edge: free.
-- 5002, 5004, 5005, 5010, 5015: an explicit set of size $a(n-1)+1$.
-- 5012: its component is a single edge whose other end is in the optimal set for 5011. A DRAT-checked refutation
-  shows $a(5012) = a(5011)$.
+- **free:** $n$ has no neighbour, so $a(n) = a(n-1)+1$;
+- **witness:** an explicit independent set of size $a(n-1)+1$;
+- **small component:** a DRAT-checked refutation of "independent set of size $m+1$ in $C$";
+- **giant component.** About 1,800 vertices. Any independent set of size $m+1$ in $C$ must contain $n$, so removing
+  $n$ leaves an independent set of size $m$ in $R = C - N[n]$. We partition $R$ into cliques. A clique holds at most
+  one element of an independent set, so a totalizer whose leaves are the cliques (capacity 1 each) encodes
+  "independent set of size $\ge m$ in $R$" soundly, whatever the partition.
 
-So $a(5001..5015) = 3529, \dots, 3542$.
+**The size of the partition decides everything.**
+- A greedy partition of $R$ (1775 vertices for $n = 5016$) has 928 cliques against a target of 838. The solver could
+  not close a gap of 90, even after branching.
+- A minimum integer clique cover over the maximal cliques (an integer program solved by HiGHS), with repeated vertices
+  removed, has 848 cliques. With it, CaDiCaL refutes the single CNF in about 30 s, and `drat-trim` checks the proof.
+- No reduction rule, branching or earlier term other than $a(n-1)$ is needed.
 
-The next step, $n = 5016$, lies in a component of 1789 vertices. A branch-and-reduce search with clique-partition
-totalizers at the leaves gives $a(5016) = 3542$. Every leaf is DRAT-checked, but two of the reduction rules (degree-2
-folding and unconfined vertices) are justified by hand. A fully machine-checked certificate is in progress, so this
-value is not yet claimed.
+| $n$ | $\lvert C\rvert$ | $m$ | cliques | total time (build, solve, check) |
+|---|---|---|---|---|
+| 5016 | 1789 | 838 | 848 | 218 s |
+| 5022 | 1790 | 838 | 850 | 732 s |
+| 5031 | 1794 | 840 | 853 | 2966 s |
+| 5040 | 1797 | 842 | 850 | 151 s |
+| 5060 | 1799 | 843 | 855 | 1154 s |
+
+So $a(5016) = 3542$ and, more generally, $a(5001..5060) = 3529, \dots, 3573$ (`drafts/b384927.txt`). All rows
+$n \ge 5016$ were re-checked by independent programs:
+- the graph rebuilt from the definition;
+- every witness checked;
+- each CNF checked against its intended meaning (every edge of $R$ present, the leaves are cliques partitioning $R$,
+  the root threshold equals $m$);
+- `drat-trim` re-run on 5016, 5022 and 5040.
+
+The clique-cover encoding is the analogue, for independent sets, of the class totalizer of §3. In both cases the
+counting tree follows a partition into pieces on which the constraint gives an easy local bound.
 
 ## 7. Reproducibility
 
@@ -138,6 +164,7 @@ value is not yet claimed.
 python3 tests/test_all.py                 # definitions, checkers, encodings
 python3 src/gen_tot.py 147 100 > c.cnf    # class-totalizer CNF; cadical c.cnf p.drat; drat-trim c.cnf p.drat
 python3 src/extend_tot.py 2001 2100       # continue A038372 (needs CaDiCaL and drat-trim)
+python3 src/extend327.py 5060 3573 5100  # continue A384927 (also needs highspy)
 python3 src/verify.py 1062 2000 witnesses/1062-n2000.txt
 ```
 
