@@ -28,9 +28,22 @@ For each n >= 69, with v = a(n-1) + 1:
 - a(129), a(132), a(138), a(141), a(144): the UNSAT instance was split into the 2^8 sub-instances fixing each of 36..43 in or out of S
   (together they cover every case); each was refuted by CaDiCaL with its own DRAT proof checked by drat-trim.
 - a(69) <= 46 was also refuted without the unit clause (so without using a(68)): drat-trim "s VERIFIED".
+- From a(145) on (and re-checked for every n <= 146): same fork clauses, no unit clause and no earlier term, but the
+  count |S| >= v is encoded by a totalizer whose tree follows the classes m*{2^i 3^j <= n/m}, gcd(m,6) = 1, which
+  partition {1..n} (src/gen_tot.py). Any tree shape gives a correct encoding; this one lets the solver learn the bound
+  for each class, and every UNSAT cell up to n = 1000 is refuted in seconds, DRAT proof checked by drat-trim.
+  The verdicts for n = 2..146 agree with the values above (cube runs included).
+- Cross-checks for n >= 147: an exact LP branch-and-bound whose dual certificates are checked in rational arithmetic
+  (n <= 218), an independent MILP (n <= 520) and the class bound below (n <= 600) give the same values.
 Every witness, CNF sha256 and proof sha256 is listed at github.com/joaquimmj/erdos-oeis-cells (results/A038372.md).
 
+## Possible comment (Joaquim to decide)
+Since x -> m*x preserves divisibility, a(n) <= Sum_{m <= n, gcd(m,6)=1} g(floor(n/m)), where g(N) is the largest
+subset of the 3-smooth numbers <= N with no element dividing two others. Equality holds for n <= 269 and
+320 <= n <= 600 (the bound is 1 too high for 270 <= n <= 319); with 5-smooth numbers instead, equality holds for all
+n <= 600. (Empirical beyond the proven inequality.)
+
 ## Suggested OEIS text
-EXTENSIONS: a(45)-a(68) from MaliciousMusic, Sep 2026. a(69)-a(146) from Joaquim Manji Jung, Nov 2026.
+EXTENSIONS: a(45)-a(68) from MaliciousMusic, Sep 2026. a(69)-a(146) from Joaquim Manji Jung, Nov-Dec 2026.
 LINKS: Joaquim Manji Jung, Table of n, a(n) for n = 1..146 (terms 45..68 from MaliciousMusic).
 LINKS: MaliciousMusic, A038372 certificates (GitHub).
