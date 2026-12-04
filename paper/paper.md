@@ -16,7 +16,7 @@ encoding whose totalizer tree follows the partition of $\{1,\dots,n\}$ into clas
 step that needed about 100 CPU-hours of cube-and-conquer (at $n=141$) is refuted in under a second. We also observe
 that a simple class-partition upper bound $U(n)$ is *exact* for every $n \le 2300$. If this held for all $n$, it would
 give the constant $\lim a(n)/n$ as an explicit series. For Erdős problem #327 (OEIS A384927) we extend the b-file from
-$n = 5000$ to $n = 5123$. The steps inside the giant component of the graph (about 1,800 vertices), where plain SAT
+$n = 5000$ to $n = 5183$. The steps inside the giant component of the graph (about 1,800 vertices), where plain SAT
 encodings did not finish, are refuted in minutes by the same idea: a totalizer over a partition of the vertices into
 cliques taken from a minimum clique cover.
 
@@ -166,7 +166,7 @@ $a(5000) = 3528$ (Kesarwani's b-file), each step is one of:
 | 5104 | 1812 | 850 | 862 | 478 s |
 | 5106 | 1813 | 850 | 862 | 554 s |
 
-So $a(5016) = 3542$ and, more generally, $a(5001..5123) = 3529, \dots, 3620$ (`drafts/b384927.txt`). The rows
+So $a(5016) = 3542$ and, more generally, $a(5001..5183) = 3529, \dots, 3659$ (`drafts/b384927.txt`). The rows
 $5016 \le n \le 5060$ were re-checked by independent programs:
 - the graph rebuilt from the definition;
 - every witness checked;
@@ -183,7 +183,7 @@ counting tree follows a partition into pieces on which the constraint gives an e
 python3 tests/test_all.py                 # definitions, checkers, encodings
 python3 src/gen_tot.py 147 100 > c.cnf    # class-totalizer CNF; cadical c.cnf p.drat; drat-trim c.cnf p.drat
 python3 src/extend_tot.py 2301 2400       # continue A038372 (needs CaDiCaL and drat-trim)
-python3 src/extend327.py 5123 3620 5200  # continue A384927 (also needs highspy)
+python3 src/extend327.py 5183 3659 5300  # continue A384927 (also needs highspy)
 python3 src/verify.py 1062 2000 witnesses/1062-n2000.txt
 ```
 

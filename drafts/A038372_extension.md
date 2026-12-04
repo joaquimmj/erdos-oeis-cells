@@ -4,7 +4,7 @@ Sequence: a(n) = size of the largest subset of {1..n} in which no element divide
 (Erdős problem #1062).
 
 ## New terms
-a(69)..a(2324):
+a(69)..a(2411):
 46, 47, 48, 48, 49, 50, 50, 51, 52, 52, 53, 54, 55, 56, 57, 57, 58, 59, 59, 60, 61, 61, 62, 63, 63, 64, 65, 65, 66,
 67, 67, 68, 69, 69, 70, 71, 71, 72, 73, 73, 74, 75, 75, 76, 77, 77, 78, 79, 79, 80, 81, 81, 82, 83, 83, 84, 85, 85,
 86, 86, 86, 87, 88, 88, 89, 90, 91, 92, 93, 93, 94, 95, 95, 96, 97, 97, 98, 99, 99, 100, 101, 101, 102, 103, 103, 104, 105,
@@ -82,7 +82,10 @@ a(69)..a(2324):
 1491, 1492, 1492, 1493, 1494, 1494, 1495, 1496, 1496, 1497, 1498, 1498, 1499, 1500, 1500, 1501, 1502, 1502, 1503, 1504, 1504, 1505, 1506, 1506, 1507, 1508, 1509, 1510, 1511,
 1511, 1512, 1513, 1513, 1514, 1515, 1515, 1516, 1517, 1517, 1518, 1519, 1519, 1520, 1521, 1521, 1522, 1523, 1523, 1524, 1525, 1525, 1526, 1527, 1527, 1528, 1529, 1529, 1529,
 1530, 1530, 1531, 1532, 1532, 1533, 1534, 1534, 1535, 1536, 1536, 1537, 1538, 1538, 1539, 1540, 1540, 1541, 1542, 1542, 1543, 1544, 1545, 1546, 1547, 1547, 1548, 1549, 1549,
-1550, 1551, 1551, 1552, 1553, 1553, 1554, 1555, 1555, 1556, 1557, 1557, 1558, 1559, 1559, 1560, 1561, 1561, 1562, 1563, 1564, 1565, 1566
+1550, 1551, 1551, 1552, 1553, 1553, 1554, 1555, 1555, 1556, 1557, 1557, 1558, 1559, 1559, 1560, 1561, 1561, 1562, 1563, 1564, 1565, 1566, 1566, 1567, 1568, 1568, 1569, 1570,
+1570, 1571, 1572, 1572, 1573, 1573, 1573, 1574, 1575, 1575, 1576, 1577, 1577, 1578, 1579, 1579, 1580, 1581, 1582, 1583, 1584, 1584, 1585, 1586, 1586, 1587, 1588, 1588, 1589,
+1590, 1590, 1591, 1592, 1592, 1593, 1594, 1594, 1594, 1595, 1595, 1596, 1597, 1597, 1598, 1599, 1599, 1600, 1601, 1601, 1602, 1603, 1603, 1604, 1605, 1605, 1606, 1607, 1607,
+1608, 1609, 1609, 1610, 1611, 1611, 1612, 1613, 1613, 1614, 1615, 1615, 1616, 1617, 1618, 1619, 1620, 1620, 1621, 1622, 1622, 1623, 1624
 
 Terms a(45)..a(68) (30, 31, 32, 32, 33, 34, 34, 35, 36, 37, 38, 39, 39, 40, 41, 41, 42, 43, 43, 43, 44, 44, 45, 46)
 are due to MaliciousMusic (github.com/MaliciousMusic/A038372-certificates, Sep 2026), with witnesses and DRAT
@@ -90,7 +93,7 @@ proofs; they are not yet in the OEIS. The new terms build on them (a(68) = 46 st
 re-derived a(60)..a(68) independently with the same method below.
 
 ## Proposed b-file
-`b038372.txt`: n = 1..2324. Terms 1..44 from the current entry, 45..68 from MaliciousMusic, 69..2324 new.
+`b038372.txt`: n = 1..2411. Terms 1..44 from the current entry, 45..68 from MaliciousMusic, 69..2411 new.
 
 ## Method and verification
 For each n >= 69, with v = a(n-1) + 1:
@@ -119,6 +122,6 @@ subset of the 3-smooth numbers <= N with no element dividing two others. Equalit
 n <= 600. (Empirical beyond the proven inequality.)
 
 ## Suggested OEIS text
-EXTENSIONS: a(45)-a(68) from MaliciousMusic, Sep 2026. a(69)-a(2324) from Joaquim Manji Jung, Nov-Dec 2026.
-LINKS: Joaquim Manji Jung, Table of n, a(n) for n = 1..2324 (terms 45..68 from MaliciousMusic).
+EXTENSIONS: a(45)-a(68) from MaliciousMusic, Sep 2026. a(69)-a(2411) from Joaquim Manji Jung, Nov-Dec 2026.
+LINKS: Joaquim Manji Jung, Table of n, a(n) for n = 1..2411 (terms 45..68 from MaliciousMusic).
 LINKS: MaliciousMusic, A038372 certificates (GitHub).
